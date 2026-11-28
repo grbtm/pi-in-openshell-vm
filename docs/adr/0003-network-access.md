@@ -22,7 +22,7 @@ OpenShell restricts each rule to programs, and with `protocol: rest` to HTTP met
    - The key is an OpenShell provider, `kagi`, like Scaleway's: the VM sees a placeholder in `KAGI_API_KEY`, and OpenShell's supervisor puts the real key into `Authorization: Bearer …` only for that path. The provider's only rule is `POST /api/v1/search` on `kagi.com`, for `node`. Kagi's other endpoints, which fetch any URL server-side (`/api/v1/extract`, `/api/v0/summarize`), stay blocked.
    - In Kagi's API portal, the key is limited to the Search product, and the account gets a low usage limit.
    - Reading pages: a second script fetches a page from the VM and converts it to Markdown, adapted from `brave-search`'s `content.js` (MIT). It reaches only the hosts allowed above.
-5. **Pi is told the rules:** the image installs `pi-agent/sandbox-context.md` as Pi's global context file. It says: no `git clone` of other repos (use `codeload.github.com` tarballs), Python packages into a virtual environment, web search through the skill, and a blocked host means asking the user, not working around it.
+5. **Pi is told the rules:** the image installs `pi-agent/sandbox-context.md` as Pi's global context file. It says: no `git clone` of other repos (use `codeload.github.com` tarballs), Python packages into a virtual environment, and a blocked host means asking the user, not working around it. It leaves out the search skill, which works only with the optional `kagi` provider; Pi finds skills by their description.
 
 ## Consequences
 

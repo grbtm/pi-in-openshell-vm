@@ -30,8 +30,7 @@ In Orca's settings, before you connect:
 Then:
 
 1. Add `openshell-myrepo.default` as an SSH host, and under "Advanced" turn off "Allow this host to control Orca browser tabs in its workspaces" (on by default).
-2. Create a workspace that runs on the SSH host. As its project, add the existing repo `/sandbox/work` with "Browse host", not "Create on host", which makes a new repo.
-3. Under "Create From", pick `origin`'s default branch after a `git fetch origin` in the VM, and under "Branch for this worktree" choose "New branch", so that the workspace gets a worktree and a branch of its own. Orca finds a base by itself only if that branch is `main` or `master`; otherwise pick it yourself.
+2. Create a workspace on the SSH host, with the existing repo `/sandbox/work` as its project and a new branch of its own, from `origin`'s default branch after a `git fetch origin` in the VM.
 
 ## While you work
 

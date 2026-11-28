@@ -10,9 +10,9 @@ The README's [security model](../README.md#security-model) says what this setup 
   - Code in the VM can send a key of its own, for example an attacker's, to an allowed provider: OpenShell passes keys it doesn't know through unchanged, so data can go to that account. It can also make Kagi fetch the result pages of a search (Kagi's `extract` option), and Anthropic and Mistral fetch any file given by URL and run their server-side tools (Anthropic's web fetch, a Mistral account's connectors and document libraries), because OpenShell's rules don't check request bodies.
 - **Pushes from the VM.** No review happens before a push.
   - Pi can push anything it can read in the VM to your repo, including the repo's whole history and all its branches. In a public repo, that is public at once, and a push can't be taken back reliably.
-  - At most the default branch is protected, and only if the repo has the ruleset for it ([Set up your repo](../README.md#set-up-your-repo)). Without it, Pi can push there, and a `git pull` brings unreviewed code to the Mac. Pi can create, move and delete every other branch and every tag, so look before you pull a branch on the Mac, and keep tags and other branches from triggering anything: release workflows, published sites, other projects that install from them.
+  - At most the default branch is protected, and only with a ruleset ([Set up your repo](../README.md#set-up-your-repo)). Pi can create, move and delete every other branch and every tag, so look before you pull a branch on the Mac, and keep tags and other branches from triggering anything: release workflows, published sites, other projects that install from them.
   - A GitHub Actions workflow that runs for Pi's branch or tag runs Pi's code outside the sandbox, with the secrets that workflow gets.
-  - Pushes count as yours: they use your token.
+  - Pushes count as yours: they use your token. GitHub also accepts the token for merging pull requests through its API; only OpenShell's rule, which puts it into Git's requests to `github.com` alone, keeps it from `api.github.com`. Keep it that way if you change `providers/github-git.yaml` or `policy.yaml`.
   - If the token covers more than one repo, Git in the VM can at least list the branches and tags, with their commits, of all of them, because it sends the token with every read from `github.com`. Git's own fetch works only for the repo `pi-sandbox run` allowed; whether another read from `github.com` returns the other repos' contents is untested ([ADR 0004](adr/0004-git-host.md), "Open tests"). A token limited to one repo avoids both.
 - **Prompt injection.** Pi has no approval prompts and can do anything the sandbox allows. Code and instructions it leaves in the VM act again later in that sandbox: `~/.profile` runs whenever the sandbox's main shell starts, `~/.bashrc` in every interactive SSH session such as an editor's terminal, and Pi loads its config folder and the context files and skills in folders above the repo, such as `/sandbox/AGENTS.md` and `/sandbox/.agents/skills`, without asking.
 - **Programs that handle VM content:**
@@ -59,7 +59,7 @@ Inside the VM:
 
 | Command | Expected |
 |---|---|
-| `env` | No secrets: the key variables of the sandbox's providers ([Providers](providers.md)) hold placeholders, and the CA variables point to OpenShell's certificate. |
+| `env` | No secrets: the key variables of the sandbox's providers, such as `PI_GITHUB_TOKEN`, hold placeholders, and the CA variables point to OpenShell's certificate. |
 | `cat /proc/mounts` | No `virtiofs`, `9p` or `fuse` entries, so no Mac folders. |
 | `node -e "fetch('https://example.com').then(r=>console.log(r.status),e=>console.log(e.cause?.code))"` | `EACCES`: the host isn't allowed. |
 | `curl -s -o /dev/null -w '%{http_code}\n' -X POST https://api.github.com/` | `403`: allowed hosts are read-only. |

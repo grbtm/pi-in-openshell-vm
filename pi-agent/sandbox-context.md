@@ -18,7 +18,6 @@ To change a branch that is still in review, commit on it and push again. After t
 
 - Git can fetch from and push to `origin` only. Other repos can't be cloned: to look at one, download it as a tarball: `curl -L https://codeload.github.com/OWNER/REPO/tar.gz/REF | tar xz -C /tmp`.
 - Otherwise, the sandbox can only read (`GET`) from package registries, GitHub, docs sites and a few other hosts: the hosts under `network_policies` in `/var/lib/pi-agent/policy.yaml`, plus hosts the user allowed for this sandbox. Everything else is blocked, and so are uploads.
-- For web search and reading pages, use the `kagi-search` skill.
 - When something is blocked, don't work around it with other hosts, tools or proxies. Tell the user which host you need and why; they can allow it.
 
 ## Packages
