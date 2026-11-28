@@ -11,7 +11,6 @@
 
 ## Known issues
 
-- With llama-server, Pi prints `Error: Connection error.: other side closed (UND_ERR_SOCKET)` after most responses, then retries successfully.
 - If Pi reads text that looks like an OpenShell key placeholder but isn't a valid one, every later request in that session fails with `403 credential_placeholder_in_request_body`. OpenShell refuses to forward it. Start a new session with `/new`; resuming the old one fails again.
 
 ## Upgrading
@@ -26,11 +25,12 @@
 
 ## Cleanup
 
-Delete each sandbox and each provider you created, then the image and the gateway's config:
+Delete each sandbox, each provider you created and its profile, then the image and the gateway's config:
 
 ```sh
 openshell sandbox delete myrepo
 openshell provider delete NAME
+openshell profile delete PROFILE
 docker rmi pi-agent:local
 rm ~/.config/openshell/gateway.toml
 ```

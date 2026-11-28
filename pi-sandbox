@@ -35,9 +35,10 @@ usage() {
   cat <<EOF
 Usage:
   pi-sandbox setup                  Build the image.
-  pi-sandbox run [PROVIDER] [NAME]  Create a sandbox with a clone of origin on
-                                    GitHub, on the current branch, and open a
-                                    shell in it. PROVIDER defaults to scaleway.
+  pi-sandbox run PROVIDER [NAME]    Create a sandbox with model provider
+                                    PROVIDER and a clone of origin on GitHub,
+                                    on the current branch, and open a shell
+                                    in it.
   pi-sandbox shell [NAME]           Open another shell in the sandbox.
   pi-sandbox ssh-config [NAME]      Print the sandbox's SSH config entry, for
                                     an editor.
@@ -112,7 +113,7 @@ check_prerequisites() {
   for p in "$provider" "$GIT_PROVIDER"; do
     openshell provider get "$p" >/dev/null 2>&1 \
       || fail "provider '$p' not found (is the gateway running?);" \
-        "see docs/providers.md"
+        "see README, 'One-time setup', step 4"
   done
   if openshell sandbox get "$name" >/dev/null 2>&1; then
     fail "sandbox '$name' already exists; open a shell: pi-sandbox shell" \
@@ -215,11 +216,16 @@ fail_created() {
     "openshell sandbox delete $1"
 }
 
-# Arguments: [PROVIDER] [NAME]. Create sandbox NAME with provider PROVIDER
-# (default: scaleway) and a clone of origin on the current branch, then open a
-# shell in it.
+# Arguments: PROVIDER [NAME]. Create sandbox NAME with model provider PROVIDER
+# and a clone of origin on the current branch, then open a shell in it.
 run() {
-  local provider="${1:-scaleway}" name head branch repo git_name git_email
+  local provider="${1:-}" name head branch repo git_name git_email
+
+  if [[ -z "$provider" ]]; then
+    warn "run needs a model provider"
+    usage >&2
+    exit 2
+  fi
 
   [[ "$(git rev-parse --is-inside-work-tree 2>/dev/null)" == true ]] \
     || fail "$PWD is not in a Git work tree"

@@ -1,0 +1,19 @@
+# OpenShell's gateway config for pi-sandbox: copy it to
+# ~/.config/openshell/gateway.toml (README, step 3).
+
+[openshell]
+version = 2
+
+[openshell.gateway]
+compute_driver = "vm"
+
+[openshell.drivers.vm]
+# The image each VM boots from, built by `pi-sandbox setup`.
+bootstrap_image = "pi-agent:local"
+# These apply to every sandbox. OpenShell's defaults (2 vCPUs, 2 GiB, 4 GiB disk)
+# fit Pi alone, not a repo with node_modules or a virtual environment. The disk
+# file grows as it fills, and a VM stopped with a full disk can't be started
+# again (github.com/ai-openshell/OpenShell/issues/5149).
+vcpus = 4
+mem_mib = 4096
+overlay_disk_mib = 16384
