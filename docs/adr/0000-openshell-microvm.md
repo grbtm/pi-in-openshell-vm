@@ -32,6 +32,4 @@ Run Pi in [OpenShell](https://github.com/ai-openshell/OpenShell)'s microVM backe
 ## Consequences
 
 - **An early-stage dependency:** OpenShell's VM driver is marked experimental; experimental interfaces may change in a patch release. No independent security audit is published. The README's security model lists VM escapes as not covered. Re-test the workarounds in `pi-sandbox` (such as the restart after `create`) after each upgrade.
-- **Enforcement must be explicit:** an endpoint without `enforcement` defaults to `audit`, which only logs requests that break its rules. Every endpoint in this repo sets `enforcement: enforce`.
-- **Keys go only through OpenShell:** never run Pi's `/login` in the VM, and never put a key into `models.json` or the repo: Pi stores what `/login` gets in its config folder (`auth.json`), inside the VM, where code can read it.
 - **Pi's dependencies aren't pinned:** the image installs Pi from npm, which pins Pi's version but not its dependencies. Pi's own installer pins them with a lockfile from Pi's repo (`packages/coding-agent/install-lock/`), which isn't in the npm package. Using it would mean keeping a copy in sync with `PI_VERSION`.

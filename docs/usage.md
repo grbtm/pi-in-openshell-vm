@@ -14,7 +14,7 @@ Start a sandbox as in the README's [Daily use](../README.md#daily-use). `pi-sand
 
 The sandbox's name is your repo's folder name, turned into lowercase letters, digits and dashes and cut to 19 characters (`openshell sandbox list` shows it). A name you pass as `NAME` must already have that form, or `pi-sandbox` refuses it.
 
-The repo in the VM uses your Git `user.name` and `user.email`. Commits made by Pi also get a trailer with its provider, model and thinking level, such as `Assisted-by: Pi:scaleway/MODEL (thinking: high)`. The trailer comes from a hook that the VM sets through Git's `core.hooksPath`. Hooks in the repo's `.git/hooks` therefore don't run in the VM, and a repo that sets `core.hooksPath` itself (as husky does on `npm install`) gets no trailer.
+The repo in the VM uses your Git `user.name` and `user.email`, so Pi and the model provider see them, as they see the authors in the repo's history. Commits made by Pi also get a trailer with its provider, model and thinking level, such as `Assisted-by: Pi:scaleway/MODEL (thinking: high)`. The trailer comes from a hook that the VM sets through Git's `core.hooksPath`. Hooks in the repo's `.git/hooks` therefore don't run in the VM, and a repo that sets `core.hooksPath` itself (as husky does on `npm install`) gets no trailer.
 
 ## Starting Pi
 
@@ -47,7 +47,7 @@ The sandbox runs in the background until you stop or delete it. It can be used f
 | Pause, keeping files | `openshell sandbox stop myrepo`, later `openshell sandbox start myrepo` |
 | Remove for good | `openshell sandbox delete myrepo`, after pushing |
 
-Deleting a sandbox loses every commit that exists only in the VM, and Pi's sessions. With Orca, [unlink it](orca.md#removing-a-sandbox) first.
+Deleting a sandbox, or one that no longer starts ([Troubleshooting](troubleshooting.md)), loses every commit that exists only in the VM, and Pi's sessions: push regularly. With Orca, [unlink it](orca.md#removing-a-sandbox) first.
 
 The repo (`/sandbox/work`) and Pi's config folder with its sessions survive a stop; `/tmp` is cleared.
 

@@ -11,14 +11,9 @@ Anthropic's Claude models are one more model provider to choose from. Several sa
 
 ## Decision
 
-1. **A profile in this repo, `providers/anthropic-messages.yaml`,** with the id `anthropic-messages`, not the example's `anthropic` (see "Options not chosen"). The provider made from it is named `anthropic`, like Pi's provider, so that both still use the same name (`docs/providers.md`): `openshell provider create --name anthropic --type anthropic-messages`, then `pi-sandbox run anthropic`.
-2. **The key works for one exact path:** `POST /v1/messages`, for `node`, the one call Pi makes. Every other API on the host stays blocked.
-3. **No `models.json` entry:** Pi's catalog has the models (`pi --model anthropic/MODEL`).
-
-## Consequences
-
-- **Anthropic can reach any URL for the VM.** Images and documents given by URL, server-side tools such as web fetch, and MCP servers are fields in the `/v1/messages` body, and OpenShell's policy rules check only method, path and query. So code in the VM can make Anthropic's servers send data to any URL, which fails ADR 0003's test for hosts. It is accepted, as Kagi's body fields were: without this endpoint there is no Anthropic provider. Pi itself uses none of these tools.
-- **The Claude models are those of the Pi version in the image.** `pi-sandbox` sets `PI_OFFLINE=1`, so Pi doesn't refresh its catalog. New models need a Pi upgrade.
+1. **A profile in this repo, `providers/anthropic-messages.yaml`,** with the id `anthropic-messages`, not the example's `anthropic` (see "Options not chosen"). The provider made from it is named `anthropic`, like Pi's provider, so that both still use the same name (`docs/providers.md`).
+2. **The key works for one exact path:** `POST /v1/messages`, for `node`, the one call Pi makes. Every other API on the host stays blocked. That path still lets code in the VM make Anthropic's servers fetch any URL, through body fields that OpenShell doesn't check ([Security](../security.md#what-this-does-not-protect-against)). This fails ADR 0003's test for hosts, and is accepted: without this endpoint there is no Anthropic provider. Pi itself uses none of these fields.
+3. **No `models.json` entry:** Pi's built-in catalog has the models ([Providers](../providers.md#anthropic-anthropic)).
 
 ## Options not chosen
 
@@ -31,4 +26,4 @@ Anthropic's Claude models are one more model provider to choose from. Several sa
 
 ## Open tests
 
-- Whether the key or the organization can turn server-side tools off, checked with a web fetch to a URL you control. If they can, the setup step in `docs/providers.md` does it, and the first consequence shrinks; images and documents given by URL stay a way out either way.
+- Whether the key or the organization can turn server-side tools off, checked with a web fetch to a URL you control. If they can, add a step to `docs/providers.md` that turns them off, and drop them from `docs/security.md`; images and documents given by URL stay a way out either way.

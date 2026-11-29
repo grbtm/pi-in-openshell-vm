@@ -111,7 +111,7 @@ unset KAGI_API_KEY
 
 ## Other models
 
-`models.json` lists the models of each model provider that Pi doesn't have built in, and `pi-sandbox run` copies it into every new sandbox. To use other models, edit it ([Pi's format](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/models.md)); a new provider also needs a profile in `providers/`. Refer to a key as `${VAR}`, with the variable named under `env_vars` in the provider's profile; in the VM it resolves to the placeholder. Never put a literal key into `models.json`, and never run Pi's `/login` in the VM: both put a real key where code in the VM can read it.
+`models.json` lists the models of each model provider that Pi doesn't have built in, and `pi-sandbox run` copies it into every new sandbox. To use other models, edit it ([Pi's format](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/models.md)); a new provider also needs a profile in `providers/`. Set `enforcement: enforce` on its endpoint, as the others do: without it, OpenShell only logs requests that break the endpoint's rules. Refer to a key as `${VAR}`, with the variable named under `env_vars` in the provider's profile; in the VM it resolves to the placeholder. Never put a literal key into `models.json`, and never run Pi's `/login` in the VM: both put a real key where code in the VM can read it.
 
 ## Models and thinking levels
 
