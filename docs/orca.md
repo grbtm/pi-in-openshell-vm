@@ -1,6 +1,6 @@
 # Using Orca
 
-[Orca](https://github.com/stablyai/orca) can use a sandbox as an SSH host and run Pi there, in one worktree per agent. Orca itself runs on the Mac, unsandboxed, and shows content from the VM ([ADR 0001](adr/0001-orca-via-ssh.md)). A flaw in how it handles that content is a way onto the Mac, and Orca's chat may load remote images on the Mac with no setting to stop it: treat it as a way out for data ([Security](security.md#what-this-does-not-protect-against)).
+[Orca](https://github.com/stablyai/orca) can use a sandbox as an SSH host and run Pi there, in one worktree per agent. Orca itself runs on the Mac, unsandboxed, and shows content from the VM: [Security](security.md#what-this-does-not-protect-against) says what that exposes, and [ADR 0001](adr/0001-orca-via-ssh.md) why the settings below are needed.
 
 ## Setup
 
@@ -37,7 +37,8 @@ Then:
 - Don't forward ports from the SSH host's Ports tab.
 - Orca's server in the VM tries to reach the internet and is blocked; Orca works anyway. Don't approve the allow rules OpenShell drafts for these requests ([Allowing another host](security.md#allowing-another-host)).
 - Agents in one sandbox can read and change each other's worktrees and Pi's config, so run agents together only if they may trust each other.
-- A diff shown in Orca is not the review. Push the branch, review the pull request, and merge it with the hash of the commit you reviewed ([Getting the results out](usage.md#getting-the-results-out)).
+- A diff shown in Orca is not the review. Push the branch, from Orca or the shell, then open and review the pull request on GitHub, and merge it with the hash of the commit you reviewed ([Getting the results out](usage.md#getting-the-results-out)).
+- Don't use Orca's pull request features on a sandbox host: they act with your GitHub login, on a repo the VM chooses ([Security](security.md#what-this-does-not-protect-against)).
 
 ## Removing a sandbox
 

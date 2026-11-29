@@ -23,7 +23,8 @@ openshell profile lint -f providers/<profile>.yaml     # needs a running OpenShe
 
 ## Conventions
 
-- The README and the guides in `docs/*.md` describe how to use what exists today; the README is the entry point, the guides have the details. Plans, open questions and next steps go into ADRs in `docs/adr/`. ADRs describe the current design: when a change makes one wrong, update it.
+- The README and the guides in `docs/*.md` describe how to use what exists today; the README is the entry point, the guides have the details.
+- An ADR in `docs/adr/` has the context, the decision and its reasons, the options not chosen, the open tests, and the plan for what isn't built yet. It links to the guides for what a user does, and to `docs/security.md` for what the setup doesn't protect against, instead of repeating them. Its "Consequences" keep only what no guide says. ADRs describe the current design: when a change makes one wrong, update it.
 - A change to `pi-sandbox`, `policy.yaml`, a provider profile or the image updates the docs in the same commit.
 - A change that gives the VM a new way to send data out, or to change things on the Mac, either adds a step where the user reviews what passes (as the pull request before a merge does) or gets a line under "What this does **not** protect against" in `docs/security.md`.
 - `pi-sandbox` runs with the bash and tools that ship with macOS, and on Linux: no bash 4 features, no GNU-only flags. Keep it clean under `shellcheck`.

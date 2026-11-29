@@ -12,7 +12,7 @@ Review each area below and skip areas that don't apply. If you can start subagen
 3. **Simplicity and readability:** as simple as possible, but not simpler. Comments say why, not what, and read as documentation, not as notes from a work session.
    - Bash: [Google Shell Style Guide](https://google.github.io/styleguide/shellguide.html) and `shellcheck`, within the limits in `AGENTS.md`.
    - JavaScript: `npx prettier@3 --check` and ESLint's recommended rules (`@eslint/js` config in the temp folder, passed with `-c`).
-   - Docs: the README is an entry point for using what exists, with details in `docs/*.md`; reasons and plans go into ADRs.
+   - Docs: the README is an entry point for using what exists, with details in `docs/*.md`; reasons and plans go into ADRs (`AGENTS.md`, "Conventions").
 4. **Overengineering and clutter:** what could be left out, and what nobody asked for. In docs, apply the clutter rule in `AGENTS.md` to every added line.
 5. **Versions** (when pins change): latest releases, and advisories that matter for how we use them.
 
