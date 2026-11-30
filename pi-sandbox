@@ -168,9 +168,9 @@ create_sandbox() {
   fi
 
   # The microVM backend ignores ENV in the image, so the env vars are set here.
-  # PI_TELEMETRY=0 and PI_OFFLINE=1 turn off Pi's install report, version check,
-  # catalog refresh and tool downloads. GIT_TERMINAL_PROMPT=0 makes Git fail
-  # instead of waiting for a user name when it has no token.
+  # PI_OFFLINE=1 turns off Pi's version check, catalog refresh and tool
+  # downloads. GIT_TERMINAL_PROMPT=0 makes Git fail instead of waiting for a
+  # user name when it has no token.
   # PI_CODING_AGENT_SESSION_DIR overrides a repo's sessionDir setting, which Pi
   # reads before it asks whether to trust the repo, so that a branch can't
   # make Pi write its sessions into the repo, where a commit would push them.
@@ -185,7 +185,7 @@ create_sandbox() {
     "${providers[@]}" --no-auto-providers \
     --env PI_CODING_AGENT_DIR="$PI_DIR" \
     --env PI_CODING_AGENT_SESSION_DIR="$PI_DIR/sessions" \
-    --env PI_TELEMETRY=0 --env PI_OFFLINE=1 --env GIT_TERMINAL_PROMPT=0 \
+    --env PI_OFFLINE=1 --env GIT_TERMINAL_PROMPT=0 \
     --policy "$SCRIPT_DIR/policy.yaml" \
     --upload "$SCRIPT_DIR/models.json:$PI_DIR/" \
     --upload "$SCRIPT_DIR/policy.yaml:$PI_DIR/" \
