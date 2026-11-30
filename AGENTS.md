@@ -18,8 +18,10 @@ Data like this may come up while working, for example in command output or logs.
 shellcheck pi-sandbox pi-agent/git-hooks/prepare-commit-msg
 node --test pi-agent/skills/kagi-search/limit.test.mjs
 npx prettier@3 --check pi-agent/skills/kagi-search/*.mjs
-openshell profile lint -f providers/<profile>.yaml     # needs a running OpenShell gateway
+openshell profile lint -f providers/<profile>.yaml     # a new profile; needs a running OpenShell gateway
 ```
+
+Lint fails with "already exists" for a profile the gateway has: `openshell profile update`, as in `docs/providers.md`, runs the same checks.
 
 ## Conventions
 

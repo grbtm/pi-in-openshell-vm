@@ -18,7 +18,7 @@ The repo in the VM uses your Git `user.name` and `user.email`, so Pi and the mod
 
 ## Starting Pi
 
-Start Pi as in [Daily use](../README.md#daily-use), always with `--model`: Pi lists the models of every model provider, but the sandbox reaches only its own, and without `--model` Pi may pick another's.
+Start Pi as in [Daily use](../README.md#daily-use). Pi's `/model` also lists the models of other providers, but the sandbox reaches only its own.
 
 Pi loads a context file, a file of instructions, into every session. The image comes with one (`pi-agent/sandbox-context.md`, installed as `AGENTS.md` in Pi's config folder). It tells Pi how to work with branches, and to ask for a new host instead of working around a block. To allow another host, see [Allowing another host](security.md#allowing-another-host).
 

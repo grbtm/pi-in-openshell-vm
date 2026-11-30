@@ -1,6 +1,6 @@
 # ADR 0003: Read-only network access for packages, code, docs and web search
 
-- **Status:** Accepted. Two checks are open (see "Open tests"). [ADR 0004](0004-git-host.md) lets Git in the VM fetch from and push to one repo on GitHub.
+- **Status:** Accepted. [ADR 0004](0004-git-host.md) lets Git in the VM fetch from and push to one repo on GitHub.
 
 ## Context
 
@@ -19,7 +19,7 @@ OpenShell restricts each rule to programs, and with `protocol: rest` to HTTP met
 3. **Other hosts per sandbox, by hand:** `docs/security.md` shows one `openshell policy update` command that adds a read-only rule for one host to one sandbox. OpenShell's drafts are not used: it drafts a rule for every blocked connection, without method restrictions. Manual approval is OpenShell's default, but a sandbox can set its own `auto`, which approves drafted rules for any public host; only the gateway-wide setting overrides that, so the one-time setup sets it to manual, and `pi-sandbox run` checks it.
 4. **Web search is optional:** the provider `kagi` and its client, a skill in this repo (`pi-agent/skills/kagi-search`). The skill is in every image, in Pi's skills folder (`/var/lib/pi-agent/skills/kagi-search`), and works once the provider is added. It is an optional integration ([ADR 0006](0006-personal-pi-config.md), "Context").
    - Search: a short Node script sends `POST https://kagi.com/api/v1/search` with a JSON body of only `query` and `limit` ([Kagi Search API](https://kagi.com/api/docs/openapi)), and prints title, URL and snippet per result.
-   - The key is an OpenShell provider, `kagi`, like Scaleway's: the VM sees a placeholder in `KAGI_API_KEY`, and OpenShell's supervisor puts the real key into `Authorization: Bearer …` only for that path. The provider's only rule is `POST /api/v1/search` on `kagi.com`, for `node`. Kagi's other endpoints, which fetch any URL server-side (`/api/v1/extract`, `/api/v0/summarize`), stay blocked.
+   - The key is an OpenShell provider, `kagi`, like Scaleway's: the VM sees a placeholder in `KAGI_API_KEY`, and OpenShell's supervisor puts the real key into `Authorization: Bearer …` only for that path. The provider's only rule is `POST /api/v1/search` on `kagi.com`, for `node`. Kagi's other endpoints, which fetch any URL server-side (`/api/v1/extract`, `/api/v0/summarize`), stay blocked. The search request's own `extract` field, which OpenShell can't see in the body, is refused by Kagi for a key limited to the Search product (`docs/providers.md`).
    - Reading pages: a second script fetches a page from the VM and converts it to Markdown, adapted from `brave-search`'s `content.js` (MIT). It reaches only the hosts allowed above.
 5. **Pi is told the rules:** the image installs `pi-agent/sandbox-context.md` as Pi's global context file. It says: no `git clone` of other repos (use `codeload.github.com` tarballs), Python packages into a virtual environment, and a blocked host means asking the user, not working around it. It leaves out the search skill, which works only with the optional `kagi` provider; Pi finds skills by their description.
 
@@ -40,8 +40,3 @@ OpenShell restricts each rule to programs, and with `protocol: rest` to HTTP met
 - **Hosted page fetchers** (Jina Reader, Exa crawling): they fetch any URL on their own servers, around the allowed hosts.
 - **Allowing `POST` to GitHub's `…/git-upload-pack` for `git clone` of any repo:** another exception for a convenience that tarballs cover. ADR 0004 allows it for the sandbox's own repo only.
 - **A `pi-sandbox allow` command:** safe input checks and conflict handling for something used rarely; a command in `docs/security.md` does the same.
-
-## Open tests
-
-- A search with `extract` and a `personalizations` regex that rewrites results to a URL you control (OpenShell doesn't check the body, so code in the VM can set both). If Kagi fetches that URL, the search endpoint can fetch any URL, and `docs/security.md` must say so. A key limited to the Search product (`docs/providers.md`) may block this; the usage limit caps it either way.
-- `read.mjs` fails cleanly when a page redirects to a blocked host.
