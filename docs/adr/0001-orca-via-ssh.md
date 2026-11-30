@@ -44,7 +44,7 @@ It always reaches its server through an SSH forward, which the SSH entry turns o
 
 ### Git identity
 
-Commits in the VM need `user.name` and `user.email`. `pi-sandbox run` copies the Mac repo's values into the clone, so nothing user-specific is in the image or this repo. Pi's commits are marked instead, by a trailer from a hook in the image (`docs/usage.md`). It marks, it doesn't enforce: code in the VM can turn it off, and commits Pi replays with `git rebase` or `git cherry-pick` get the trailer too.
+Commits in the VM need `user.name` and `user.email`. `pi-sandbox run` copies the Mac repo's values into the clone, so the identity is neither in the image nor in this repo. Pi's commits are marked instead, by a trailer from a hook in the image (`docs/usage.md`). It marks, it doesn't enforce: code in the VM can turn it off, and commits Pi replays with `git rebase` or `git cherry-pick` get the trailer too.
 
 ### Why not mount
 

@@ -200,6 +200,43 @@ restart_once() {
   openshell sandbox stop "$1" && openshell sandbox start "$1"
 }
 
+# Copy standard input to standard output and to stderr, line by line.
+tee_stderr() {
+  local line
+  while IFS= read -r line || [[ -n "$line" ]]; do
+    printf '%s\n' "$line" >&2
+    printf '%s\n' "$line"
+  done
+}
+
+# In sandbox $1, install the packages that the personal Pi config's
+# settings.json lists (docs/adr/0006-personal-pi-config.md, decision 4), if
+# the image has that file. The check runs in the VM, because the folder on the
+# Mac may have changed since the image was built. Pi installs the missing
+# packages when PI_OFFLINE is empty, as the VM's user and under the sandbox's
+# policy. Empty, not unset: Pi then still doesn't refresh its model catalog.
+# --no-approve leaves out a repo's own settings, also when the user runs the
+# command again in the repo. Pi's messages on stderr are shown and also kept,
+# because Pi exits 0 even when a package fails to install; its list of models
+# on stdout is dropped. A failure only warns, since the sandbox works without
+# the package.
+install_packages() {
+  local name="$1" messages script
+  local retry="to try again, run in the sandbox:"
+  retry+=" PI_OFFLINE= pi --no-approve --list-models"
+  # shellcheck disable=SC2016 # expanded in the VM, from the argument below
+  script='[ -f "$1/settings.json" ] || exit 0
+echo "pi-sandbox: installing the packages listed in pi-agent/personal/settings.json" >&2
+exec env PI_OFFLINE= pi --no-approve --list-models'
+  if ! messages="$( { openshell sandbox exec -n "$name" --no-tty \
+    --no-login-shell --workdir /sandbox -- /bin/sh -c "$script" sh "$PI_DIR" \
+    2>&1 >/dev/null </dev/null; } | tee_stderr)"; then
+    warn "installing the packages failed; $retry"
+  elif [[ "$messages" == *"failed to install"* ]]; then
+    warn "a package failed to install (see above); $retry"
+  fi
+}
+
 # Let Git in sandbox $1 fetch from and push to repo $2 (OWNER/REPO.git) on
 # GitHub, and no other repo: the provider's endpoint allows only reading
 # (docs/adr/0004-git-host.md). OpenShell takes the endpoint and its extra
@@ -274,6 +311,7 @@ run() {
     || fail "creating sandbox '$name' failed; if 'openshell sandbox list'" \
       "shows it, delete it: openshell sandbox delete $name"
   restart_once "$name" || fail_created "$name" "restarting it failed"
+  install_packages "$name"
   allow_repo "$name" "$repo" \
     || fail_created "$name" "allowing Git to reach $repo failed"
   clone_repo "$name" "$repo" "$branch" "$git_name" "$git_email" \

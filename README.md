@@ -48,6 +48,7 @@ What this does **not** protect against, in short ([the full list](docs/security.
 - **Data leaving through allowed hosts:** a hosted model provider gets the code and prompts, a search provider the searches, and code in the VM can send data out through every allowed host.
 - **Pushes from the VM:** no review happens before a push. Pi can push anything it can read in the VM to the repo. In a public repo, that is public at once. At most the default branch is protected, and only with a ruleset.
 - **Prompt injection:** Pi has no approval prompts, and code it leaves in the VM runs again later in that sandbox.
+- **Your personal Pi config:** it runs in every new sandbox without a review, and code in the VM can read its files and send them out.
 - **Programs that handle VM content:** the terminal (turn off clipboard writes by programs, OSC 52), an editor, viewers that load remote content, and a local LLM server.
 - **Spending:** code in the VM can use the keys freely. Set a spending or usage limit at each service.
 - **VM escapes:** the gateway and the VMs run as the macOS user who starts them, and OpenShell marks its microVM driver as experimental.
@@ -78,7 +79,7 @@ echo 'export PATH="$PATH:$HOME/pi-in-openshell-vm"' >> ~/.zshrc && source ~/.zsh
 pi-sandbox setup
 ```
 
-`pi-sandbox setup` builds the `pi-agent:local` image from `Dockerfile.pi` and `pi-agent/` (Pi's skills, the instructions it loads into every session, and the Git settings for the VM). Every VM boots from this image. Run `pi-sandbox setup` again after changing either.
+`pi-sandbox setup` builds the `pi-agent:local` image from `Dockerfile.pi` and `pi-agent/` (Pi's skills, the instructions it loads into every session, the Git settings for the VM, and your [personal Pi config](#what-pi-loads-in-a-sandbox), if you have one). Every VM boots from this image. Run `pi-sandbox setup` again after changing either.
 
 ### 3. Switch the gateway to the microVM backend
 
@@ -158,9 +159,15 @@ The sandbox keeps running in the background and can serve many tasks. `pi-sandbo
 
 Details, including Pi's trust prompt: [Using a sandbox](docs/usage.md).
 
+## What Pi loads in a sandbox
+
+- **Core:** Pi, the instructions it loads into every session, and the Git settings for the VM.
+- **Optional integrations:** clients for the services this repo has a provider profile for, such as web search. They are in every image and work once you add their provider ([Providers](docs/providers.md)).
+- **Your personal config:** your own Pi settings, skills, extensions and packages, from `pi-agent/personal/`, which Git ignores. It goes into every new sandbox, without a review ([Personal Pi config](docs/usage.md#personal-pi-config)).
+
 ## More
 
-- [Using a sandbox](docs/usage.md): what `pi-sandbox run` checks and sets up, Pi's trust prompt, merging only the commit you reviewed, stopping and restarting a sandbox.
+- [Using a sandbox](docs/usage.md): what `pi-sandbox run` checks and sets up, Pi's trust prompt, a personal Pi config, merging only the commit you reviewed, stopping and restarting a sandbox.
 - [Providers](docs/providers.md): keys and setup for each model provider and web search, other models, thinking levels, rotating a key.
 - [Security](docs/security.md): everything this does not protect against, reviewing Pi's pull requests, allowing another host, checking a sandbox.
 - [Using Orca](docs/orca.md): running Pi from the Orca desktop app, over SSH.
