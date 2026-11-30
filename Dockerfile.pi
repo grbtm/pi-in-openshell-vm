@@ -54,3 +54,14 @@ COPY pi-agent/sandbox-context.md /var/lib/pi-agent/AGENTS.md
 # Git's credential helper for github.com, and the hook that marks Pi's commits.
 COPY pi-agent/gitconfig /etc/gitconfig
 COPY pi-agent/git-hooks/ /etc/git-hooks/
+
+# The personal Pi config, of which .dockerignore lets in only Pi's own config
+# files (docs/adr/0006-personal-pi-config.md). It comes last, so that no build
+# step but chmod runs with its files; `pi-sandbox run` installs its packages in
+# the VM. The files keep their modes from the Mac, where some may be readable
+# only by their owner, so the whole folder is made readable and writable for
+# the VM's user, without setuid and setgid bits. That includes the image's own
+# files there, which the VM's user can replace anyway (ADR 0006, decision 3).
+# chmod -R doesn't follow the symlinks it finds.
+COPY pi-agent/personal/ /var/lib/pi-agent/
+RUN chmod -R a+rwX,ug-s /var/lib/pi-agent
