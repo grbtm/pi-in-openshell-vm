@@ -77,15 +77,24 @@ llama-server -hf unsloth/Qwen3.5-9B-GGUF:Q4_K_M --no-mmproj --alias qwen3.5-9b \
   --cors-origins http://host.openshell.internal:8080 --host 127.0.0.1 --port 8080
 ```
 
-On a Mac with 32 GB:
+On a Mac with 32 GB, one of these two. Qwen3.6-35B-A3B uses only part of its weights for each token and is the faster one:
 
 ```sh
-llama-server -hf unsloth/Qwen3.8-27B-GGUF:UD-Q4_K_XL --no-mmproj --alias qwen3.8-27b \
-  -c 65536 -np 1 -ngl all -ctk q8_0 -ctv q8_0 -ctxcp 8 -cram 4096 --reasoning off \
+llama-server -hf unsloth/Qwen3.6-35B-A3B-MTP-GGUF:UD-IQ4_XS --no-mmproj --alias qwen3.6-35b-a3b-128k \
+  -c 131072 -np 1 -ngl all -ctk q8_0 -ctv q8_0 -ctxcp 8 -cms 0 -cram 1024 \
+  --spec-type draft-mtp --spec-draft-n-max 2 \
   --cors-origins http://host.openshell.internal:8080 --host 127.0.0.1 --port 8080
 ```
 
-- `--reasoning off`: with thinking on, these models put tool calls inside their thinking, and Pi never sees them ([llama.cpp #20837](https://github.com/ggml-org/llama.cpp/issues/20837)); thinking also needs more context than fits in memory.
+```sh
+llama-server -hf unsloth/Qwen3.8-27B-GGUF:UD-Q4_K_XL --no-mmproj --alias qwen3.8-27b \
+  -c 65536 -np 1 -ngl all -ctk q8_0 -ctv q8_0 -ctxcp 8 -cms 0 -cram 1024 \
+  --cors-origins http://host.openshell.internal:8080 --host 127.0.0.1 --port 8080
+```
+
+- `--reasoning off` (16 GB): thinking needs more context than fits in memory. The 32 GB models think, at the levels that Pi's `/thinking` offers for them. That needs a llama.cpp with the fix for [#20837](https://github.com/ggml-org/llama.cpp/issues/20837), without which the model's tool calls end up inside its thinking and Pi never sees them: `brew upgrade llama.cpp`.
+- `--spec-type draft-mtp`: the model drafts the next tokens with its own MTP layers, which makes it faster. It needs `-np 1` and `--no-mmproj`.
+- No sampling flags: Pi sends the sampling settings from `models.json` with each request, per thinking level.
 - `--cors-origins http://host.openshell.internal:8080`: the VM reaches the server under that name, which llama-server otherwise rejects as a possible DNS rebinding attack. Websites in your browser still can't use the server.
 - Keep `--host 127.0.0.1`, so that only your Mac reaches it, and port 8080, which `providers/llama-server.yaml` expects.
 - The model `id` and `contextWindow` in `models.json` must match `--alias` and `-c`. If the model doesn't fit in memory, lower both.
