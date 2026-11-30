@@ -29,18 +29,19 @@ When your repo has settings or resources in `.pi/` or `.agents/skills`, Pi asks 
 
 Every sandbox starts with Pi's defaults. To bring your own settings, skills, extensions and packages into every new sandbox, put them into `pi-agent/personal/` in your clone of this repo, laid out as Pi's config folder `~/.pi/agent` ([Pi's configuration](https://docs.pi.dev/latest/configuration)). Git ignores the folder's content. `pi-sandbox setup` builds it into the image: run it again after each change. Only sandboxes created after that get the change.
 
-The image takes only Pi's own config files from the folder: `settings.json`, `keybindings.json`, `mcp.json`, `SYSTEM.md`, `APPEND_SYSTEM.md`, `extensions/`, `skills/`, `prompts/` and `themes/`. Everything else stays out:
+The image takes only Pi's own config files from the folder, such as `settings.json`, `APPEND_SYSTEM.md`, `extensions/` and `skills/` (`.dockerignore` has the full list). Everything else stays out:
 
 - Pi's credentials and state, such as `auth.json` and `sessions/`, and the packages Pi installed on the Mac.
 - `models.json`: the sandbox's comes from this repo.
 - `AGENTS.md`: the sandbox has its own context file. Put your own instructions into `APPEND_SYSTEM.md`. A trusted repo's own `.pi/APPEND_SYSTEM.md` (or `.pi/SYSTEM.md`) replaces yours in that repo.
 - `skills/kagi-search`: the image has its own.
+- `.git`, `.npmrc` and `.env*` files anywhere in the folder, which often hold a token.
 - Other files that packages keep in Pi's config folder, such as pi-subagents' `agents/` and `chains/`, or pi-web-access's `web-search.json`, which holds keys. Where a package also reads such files from a repo's `.pi/`, as pi-subagents does, they can go there, in each repo that needs them, if you trust that repo.
 
 Write a `settings.json` for the sandbox instead of copying the one from your Mac. That one names providers, models and paths that the sandbox doesn't have: the sandbox has one model provider, and only the files in this folder. Paths in it are relative to the folder, or absolute paths in the VM (Pi's config folder is `/var/lib/pi-agent`).
 
 What else doesn't carry over from the Mac:
-- Symlinks: they are copied as links, so one that points outside the folder leads nowhere.
+- Symlinks: they are copied as links, so one that points outside the folder leads nowhere. `pi-agent/personal` itself, or a `skills/` in it, that is a link makes `pi-sandbox setup` fail: make it a folder.
 - Modules built on macOS, such as native code in an extension's `node_modules`.
 
 ### Packages

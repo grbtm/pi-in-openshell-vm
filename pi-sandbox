@@ -210,23 +210,26 @@ tee_stderr() {
 }
 
 # In sandbox $1, install the packages that the personal Pi config's
-# settings.json lists (docs/adr/0006-personal-pi-config.md, decision 4): Pi
-# installs the missing ones when PI_OFFLINE is empty, as the VM's user and
-# under the sandbox's policy. Empty, not unset: Pi then still doesn't refresh
-# its model catalog. --no-approve leaves out a repo's own settings; the repo
-# isn't cloned yet anyway. Pi's messages on stderr are shown and also kept,
+# settings.json lists (docs/adr/0006-personal-pi-config.md, decision 4), if
+# the image has that file. The check runs in the VM, because the folder on the
+# Mac may have changed since the image was built. Pi installs the missing
+# packages when PI_OFFLINE is empty, as the VM's user and under the sandbox's
+# policy. Empty, not unset: Pi then still doesn't refresh its model catalog.
+# --no-approve leaves out a repo's own settings, also when the user runs the
+# command again in the repo. Pi's messages on stderr are shown and also kept,
 # because Pi exits 0 even when a package fails to install; its list of models
 # on stdout is dropped. A failure only warns, since the sandbox works without
 # the package.
 install_packages() {
-  local name="$1" messages
+  local name="$1" messages script
   local retry="to try again, run in the sandbox:"
   retry+=" PI_OFFLINE= pi --no-approve --list-models"
-  [[ -f "$SCRIPT_DIR/pi-agent/personal/settings.json" ]] || return 0
-  warn "installing the packages listed in pi-agent/personal/settings.json"
+  # shellcheck disable=SC2016 # expanded in the VM, from the argument below
+  script='[ -f "$1/settings.json" ] || exit 0
+echo "pi-sandbox: installing the packages listed in pi-agent/personal/settings.json" >&2
+exec env PI_OFFLINE= pi --no-approve --list-models'
   if ! messages="$( { openshell sandbox exec -n "$name" --no-tty \
-    --no-login-shell --workdir /sandbox -- \
-    /usr/bin/env PI_OFFLINE= pi --no-approve --list-models \
+    --no-login-shell --workdir /sandbox -- /bin/sh -c "$script" sh "$PI_DIR" \
     2>&1 >/dev/null </dev/null; } | tee_stderr)"; then
     warn "installing the packages failed; $retry"
   elif [[ "$messages" == *"failed to install"* ]]; then

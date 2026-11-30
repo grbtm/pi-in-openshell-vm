@@ -14,4 +14,8 @@ pi-agent/personal/*
 !pi-agent/personal/prompts/
 !pi-agent/personal/themes/
 pi-agent/personal/skills/kagi-search
+# Inside the allowed folders too: files that often hold a token.
+pi-agent/personal/**/.git
+pi-agent/personal/**/.npmrc
+pi-agent/personal/**/.env*
 pi-agent/**/*.test.mjs
