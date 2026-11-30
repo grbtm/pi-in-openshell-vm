@@ -6,7 +6,7 @@ How to start a sandbox, run Pi in it and get its work out, after the [setup](../
 
 Start a sandbox as in the README's [Daily use](../README.md#daily-use). `pi-sandbox run PROVIDER [NAME]` takes the model provider ([Providers](providers.md)) and, optionally, a name for the sandbox. It does this:
 
-1. Checks that `origin` is on `github.com` and has your current branch at the same commit as the Mac. If not, it stops. Uncommitted changes and untracked files stay on the Mac; it warns about them.
+1. Checks that the gateway uses the microVM backend and manual approval ([step 3](../README.md#3-switch-the-gateway-to-the-microvm-backend)), and that `origin` is on `github.com` and has your current branch at the same commit as the Mac. If not, it stops. Uncommitted changes and untracked files stay on the Mac; it warns about them.
 2. Creates the sandbox from the `pi-agent:local` image and attaches the providers. It sets Pi's environment variables and copies `models.json` and `policy.yaml` into Pi's config folder (`/var/lib/pi-agent` in the VM, which also holds Pi's settings, sessions and skills). Pi reads the allowed hosts from `policy.yaml`.
 3. Lets Git in the VM fetch from and push to your repo's `origin`.
 4. Clones your repo into `/sandbox/work`, with its whole history and all its branches, on the same branch as on the Mac. Submodules and Git LFS files are not set up (LFS files stay pointers).

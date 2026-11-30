@@ -15,7 +15,7 @@ Pi's docs ([containerization](https://github.com/earendil-works/pi/blob/main/pac
 
 ## Decision
 
-Run Pi in [OpenShell](https://github.com/ai-openshell/OpenShell)'s microVM backend (`compute_driver = "vm"`, which is never picked automatically). OpenShell (Apache-2.0) provides:
+Run Pi in [OpenShell](https://github.com/ai-openshell/OpenShell)'s microVM backend (`compute_driver = "vm"`, which is never picked automatically, so `pi-sandbox run` checks it). OpenShell (Apache-2.0) provides:
 
 - **A VM per sandbox:** libkrun on Hypervisor.framework (macOS) or KVM (Linux).
 - **No network device in the VM:** all traffic goes over vsock to the sandbox's supervisor, a process on the Mac, which checks every connection against the sandbox's policy, by host, program and, for `protocol: rest`, HTTP method and path. The gateway stores and delivers policies; it doesn't carry traffic.
