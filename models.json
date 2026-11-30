@@ -64,15 +64,30 @@
         },
         {
           "id": "qwen3.8-27b",
+          "reasoning": true,
+          "thinkingLevelMap": { "minimal": null, "low": "low", "medium": "medium", "high": "xhigh" },
+          "compat": {
+            "thinkingFormat": "chat-template",
+            "chatTemplateKwargs": {
+              "enable_thinking": { "$var": "thinking.enabled" },
+              "reasoning_effort": { "$var": "thinking.effort", "omitWhenOff": true },
+              "preserve_thinking": true
+            }
+          },
           "contextWindow": 65536,
           "maxTokens": 16384,
-          "samplingParams": {
-            "temperature": 0.7,
-            "top_p": 0.8,
-            "top_k": 20,
-            "min_p": 0,
-            "presence_penalty": 1.0
-          }
+          "samplingParams": { "temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0, "presence_penalty": 0 },
+          "samplingParamsByThinkingLevel": { "off": { "temperature": 0.7, "top_p": 0.8, "presence_penalty": 1.5 } }
+        },
+        {
+          "id": "qwen3.6-35b-a3b-128k",
+          "reasoning": true,
+          "thinkingLevelMap": { "minimal": null, "low": null, "medium": null },
+          "compat": { "thinkingFormat": "qwen-chat-template" },
+          "contextWindow": 131072,
+          "maxTokens": 16384,
+          "samplingParams": { "temperature": 0.6, "top_p": 0.95, "top_k": 20, "min_p": 0, "presence_penalty": 0 },
+          "samplingParamsByThinkingLevel": { "off": { "temperature": 0.7, "top_p": 0.8, "presence_penalty": 1.5 } }
         }
       ]
     }
