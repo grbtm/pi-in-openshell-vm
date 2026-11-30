@@ -140,9 +140,10 @@ git push -u origin HEAD
 pi-sandbox run PROVIDER
 ```
 
-This creates a sandbox named after the repo's folder (`myrepo`), clones the repo into it on the current branch, and opens a shell in the clone. In that shell, start Pi with one of the provider's models:
+This creates a sandbox named after the repo's folder (`myrepo`), clones the repo into it on the current branch, and opens a shell in the clone. In that shell, start Pi. It starts with one of the provider's models; `--model` picks another, or the thinking level:
 
 ```sh
+pi
 pi --list-models PROVIDER            # the provider's models
 pi --model PROVIDER/MODEL:high       # PROVIDER/MODEL:LEVEL, the thinking level
 ```

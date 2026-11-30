@@ -46,7 +46,7 @@ unset SCW_SECRET_KEY
 
 ## Anthropic (`anthropic`)
 
-Claude models. In the Claude Console, create a workspace with a spending limit, and an API key in it. Use an API key, not a Claude subscription. Pi has the Claude models built in, those of its version in `Dockerfile.pi`; for newer ones, upgrade Pi ([Upgrading](troubleshooting.md#upgrading)). The provider allows only `POST /v1/messages` ([ADR 0005](adr/0005-anthropic-provider.md)). Its profile has the id `anthropic-messages`, not the provider's name:
+Claude models. In the Claude Console, create a workspace with a spending limit, and an API key in it. Use an API key, not a Claude subscription. Recommended: as an organization admin, turn off web fetch and web search on the Console's [Capabilities](https://platform.claude.com/settings/capabilities) page. Pi uses neither, and code in the VM could use both to make Anthropic fetch any URL. The setting applies to the whole organization. Pi has the Claude models built in, those of its version in `Dockerfile.pi`; for newer ones, upgrade Pi ([Upgrading](troubleshooting.md#upgrading)). The provider allows only `POST /v1/messages` ([ADR 0005](adr/0005-anthropic-provider.md)). Its profile has the id `anthropic-messages`, not the provider's name:
 
 ```sh
 read -rs "ANTHROPIC_API_KEY?Key: "; echo
@@ -100,7 +100,7 @@ openshell provider create --name llama-server --type llama-server
 
 ## Kagi web search (`kagi`, optional)
 
-In Kagi's API portal, create an API key, limit it to the Search product, and set a usage limit. With the provider, Pi searches the web with its `kagi-search` skill (`pi-agent/skills/kagi-search`) and reads the pages it finds on the hosts in `policy.yaml`. The provider allows only Kagi's search endpoint ([ADR 0003](adr/0003-network-access.md)). Without it, `pi-sandbox run` warns that the sandbox has no web search.
+In Kagi's API portal, create an API key, limit it to the Search product, and set a usage limit. With that limit, Kagi refuses `extract`, which would fetch the result pages. With the provider, Pi searches the web with its `kagi-search` skill (`pi-agent/skills/kagi-search`) and reads the pages it finds on the hosts in `policy.yaml`. The provider allows only Kagi's search endpoint ([ADR 0003](adr/0003-network-access.md)). Without it, `pi-sandbox run` warns that the sandbox has no web search.
 
 ```sh
 read -rs "KAGI_API_KEY?Key: "; echo
