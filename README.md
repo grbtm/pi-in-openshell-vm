@@ -92,7 +92,7 @@ openshell status
 openshell settings set --global --key proposal_approval_mode --value manual --yes
 ```
 
-`openshell status` should say `Connected`; if it doesn't yet, wait and run the last command again. That command is required: it keeps OpenShell from approving the allow rules it drafts for blocked requests, which a sandbox's own setting could otherwise do. Never approve them yourself either; to allow a host, see [Allowing another host](docs/security.md#allowing-another-host).
+`openshell status` should say `Connected`; if it doesn't yet, wait and run the last command again. That command is required: it keeps OpenShell from approving the allow rules it drafts for blocked requests, which a sandbox's own setting could otherwise do. Never approve them yourself either; to allow a host, see [Allowing another host](docs/security.md#allowing-another-host). `pi-sandbox run` stops if the gateway lacks the microVM backend or this setting.
 
 Optional: the gateway sends anonymous telemetry. To turn it off, put `OPENSHELL_TELEMETRY_ENABLED=false` into `~/.config/openshell/gateway.env` and restart the gateway.
 

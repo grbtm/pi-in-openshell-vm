@@ -103,13 +103,34 @@ github_repo() {
   printf '%s' "${BASH_REMATCH[3]}/${BASH_REMATCH[4]}.git"
 }
 
-# Check that the image and the providers $1 and GIT_PROVIDER exist, and that
-# sandbox $2 doesn't.
+# Fail unless the gateway uses the microVM driver and the gateway-wide approval
+# mode is manual (README step 3): OpenShell never picks the microVM driver by
+# itself, and only the gateway-wide approval mode keeps a sandbox's own setting
+# from approving drafted rules.
+check_gateway() {
+  local out
+  out="$(openshell gateway info -o json)" \
+    || fail "could not read the gateway's info; see OpenShell's message above"
+  [[ "$out" == *'"driver_name": "openshell-driver-vm"'* ]] \
+    || fail "the gateway doesn't use the microVM driver;" \
+      "see README, 'One-time setup', step 3"
+  out="$(openshell settings get --global --json)" \
+    || fail "could not read the gateway's settings;" \
+      "see OpenShell's message above"
+  [[ "$out" == *'"proposal_approval_mode": "manual"'* ]] \
+    || fail "the gateway's proposal_approval_mode isn't manual; run:" \
+      "openshell settings set --global --key proposal_approval_mode" \
+      "--value manual --yes"
+}
+
+# Check that the image exists, that the gateway is set up, that the providers
+# $1 and GIT_PROVIDER exist, and that sandbox $2 doesn't.
 check_prerequisites() {
   local provider="$1" name="$2" p
   docker image inspect "$IMAGE" >/dev/null 2>&1 \
     || fail "image '$IMAGE' not found (is Docker running?);" \
       "run: pi-sandbox setup"
+  check_gateway
   for p in "$provider" "$GIT_PROVIDER"; do
     openshell provider get "$p" >/dev/null 2>&1 \
       || fail "provider '$p' not found (is the gateway running?);" \
