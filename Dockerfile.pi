@@ -3,7 +3,7 @@
 # `pi-sandbox run` sets Pi's env vars when it creates the sandbox.
 
 # node:24-trixie-slim, pinned by digest. Pi needs Node >= 22.19.
-FROM node:24-trixie-slim@sha256:4d00acb4bcc42c454c4eb801526f7ad7f772ea3bd4fd168c5cc2e384abcbb9d4
+FROM node:25-trixie-slim@sha256:aabbe39553d15ede8a97cc60c9e1a97034ff772afcf696ea42b94e7f5f2ec71b
 
 # fd and ripgrep are preinstalled because PI_OFFLINE=1 (set by pi-sandbox) turns
 # off Pi's own download of them.
