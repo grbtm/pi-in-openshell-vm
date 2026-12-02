@@ -23,7 +23,7 @@ To change a branch that is still in review, commit on it and push again. After t
 ## Limits
 
 - The VM's disk is small. Check `df -h /` before you download or generate large data, and delete what you no longer need: a full disk can keep the sandbox from starting again, and work you haven't pushed is lost.
-- `/tmp` is in memory, and the VM has little: put large files under `~`.
+- `/tmp` may be in memory: if `df -h /tmp` shows `tmpfs`, put large files under `~`.
 - Docker, Podman and other container tools can't run in the VM. If the task needs an image built or run, say so: the user does it outside the sandbox.
 
 ## Packages
