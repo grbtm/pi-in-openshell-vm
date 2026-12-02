@@ -21,7 +21,7 @@ The repo in the VM uses your Git `user.name` and `user.email`, so Pi and the mod
 
 Start Pi as in [Daily use](../README.md#daily-use). Pi's `/model` also lists the models of other providers, but the sandbox reaches only its own.
 
-Pi loads a context file, a file of instructions, into every session. The image comes with one (`pi-agent/sandbox-context.md`, installed as `AGENTS.md` in Pi's config folder). It tells Pi how to work with branches, and to ask for a new host instead of working around a block. To allow another host, see [Allowing another host](security.md#allowing-another-host).
+Pi loads a context file, a file of instructions, into every session. The image comes with one (`pi-agent/sandbox-context.md`, installed as `AGENTS.md` in Pi's config folder). It tells Pi how to work with branches, to ask for a new host instead of working around a block, and the VM's limits. To allow another host, see [Allowing another host](security.md#allowing-another-host).
 
 When your repo has settings or resources in `.pi/` or `.agents/skills`, Pi asks whether to trust it ([Pi's project trust](https://docs.pi.dev/latest/security)). Trusting lets the repo's extensions run in Pi and its skills steer it; it doesn't change what the VM allows. Answer "Trust" only for repos whose `.pi/` and `.agents/` you review in pull requests. Never answer "Trust parent folder". Pi saves the answer for the folder and every folder below it, and it also covers every branch checked out there later. Context files (`AGENTS.md`, `CLAUDE.md`) load whether you trust the repo or not.
 
@@ -94,8 +94,10 @@ The sandbox runs in the background until you stop or delete it. It can be used f
 | Pause, keeping files | `openshell sandbox stop myrepo`, later `openshell sandbox start myrepo` |
 | Remove for good | `openshell sandbox delete myrepo`, after pushing |
 
-Deleting a sandbox, or one that no longer starts ([Troubleshooting](troubleshooting.md)), loses every commit that exists only in the VM, and Pi's sessions: push regularly. With Orca, [unlink it](orca.md#removing-a-sandbox) first.
+Deleting a sandbox, or one that no longer starts ([Troubleshooting](troubleshooting.md)), loses every commit that exists only in the VM, and Pi's sessions: push regularly. With Orca, [unlink it](orca.md#removing-a-sandbox) first. To keep a record of the blocked requests, save the log first: `openshell logs myrepo -n 2000 > myrepo.log`.
 
-The repo (`/sandbox/work`) and Pi's config folder with its sessions survive a stop; `/tmp` is cleared.
+The repo (`/sandbox/work`) and Pi's config folder with its sessions survive a stop. `/tmp` is in the VM's memory and is cleared.
+
+To give the sandbox files that aren't in the repo, such as test data, upload them: `openshell sandbox upload --no-git-ignore myrepo PATH /sandbox/data/`. Without the flag, files in a folder that Git ignores are left out. Code in the VM can send what you upload out, like everything else it reads: upload only what may leave the Mac.
 
 After your repo is renamed or moved on GitHub, set `origin` on the Mac to the new address and create a new sandbox: the old sandbox's Git rule still names the old path.

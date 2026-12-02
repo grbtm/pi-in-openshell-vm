@@ -16,6 +16,8 @@ filesystem_policy:
     # Not in the default: terminals (PTYs) for Orca (docs/adr/0001-orca-via-ssh.md).
     - /dev/ptmx
     - /dev/pts
+    # Not in the default: shared memory, which Python's multiprocessing needs.
+    - /dev/shm
     # Not in the default: Pi's config and sessions. Unlike /tmp, it survives
     # `openshell sandbox stop`/`start`.
     - /var/lib/pi-agent
