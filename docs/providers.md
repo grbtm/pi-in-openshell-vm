@@ -12,6 +12,7 @@ A model provider serves the LLM. `kagi`, for web search, is optional: `pi-sandbo
 | Provider | For | Key variable |
 |---|---|---|
 | `scaleway` | Hosted open-weight models. | `SCW_SECRET_KEY` |
+| `hetzner` | Hosted open-weight models. | `HETZNER_INFERENCE_TOKEN` |
 | `anthropic` | Claude models. | `ANTHROPIC_API_KEY` |
 | `mistral` | Models hosted by Mistral. | `MISTRAL_API_KEY` |
 | `llama-server` | A local model. | none |
@@ -42,6 +43,17 @@ read -rs "SCW_SECRET_KEY?Key: "; echo
 openshell profile import -f providers/scaleway.yaml
 SCW_SECRET_KEY=$SCW_SECRET_KEY openshell provider create --name scaleway --type scaleway --from-existing
 unset SCW_SECRET_KEY
+```
+
+## Hetzner Inference API (`hetzner`)
+
+Open-weight models. In the Hetzner Console, open a project and create an inference token under **Inference**, with a monthly consumption cap. The provider allows only `POST /v1/chat/completions`.
+
+```sh
+read -rs "HETZNER_INFERENCE_TOKEN?Token: "; echo
+openshell profile import -f providers/hetzner.yaml
+HETZNER_INFERENCE_TOKEN=$HETZNER_INFERENCE_TOKEN openshell provider create --name hetzner --type hetzner --from-existing
+unset HETZNER_INFERENCE_TOKEN
 ```
 
 ## Anthropic (`anthropic`)
@@ -124,7 +136,7 @@ unset KAGI_API_KEY
 
 ## Models and thinking levels
 
-`/model` switches models inside Pi. In `models.json`, each model's `thinkingLevelMap` maps Pi's thinking levels to the `reasoning_effort` values the model accepts ([Scaleway's values per model](https://www.scaleway.com/en/docs/generative-apis/reference-content/supported-models/)); `null` hides a level in `/thinking`.
+`/model` switches models inside Pi. In `models.json`, each model's `thinkingLevelMap` maps Pi's thinking levels to the `reasoning_effort` values the model accepts ([Scaleway's](https://www.scaleway.com/en/docs/generative-apis/reference-content/supported-models/) and [Hetzner's](https://docs.hetzner.com/ai/inference-api/models/models-and-licences) values per model); `null` hides a level in `/thinking`.
 
 ## Rotating a key
 

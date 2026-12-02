@@ -1,0 +1,36 @@
+# Hetzner's Inference API, OpenAI-compatible, for the hetzner models in
+# models.json. The provider allows only POST /v1/chat/completions, the one call
+# Pi makes; the host's other endpoints stay blocked.
+
+id: hetzner
+display_name: Hetzner Inference API
+description: Hetzner's hosted models, limited to POST /v1/chat/completions
+category: inference
+inference_capable: true
+
+credentials:
+  - name: api_key
+    description: Hetzner inference token (with a consumption cap)
+    env_vars:
+      - HETZNER_INFERENCE_TOKEN
+    required: true
+    auth_style: bearer
+    header_name: authorization
+
+discovery:
+  credentials:
+    - api_key
+
+endpoints:
+  - host: inference.hetzner.com
+    port: 443
+    path: /v1/chat/completions
+    protocol: rest
+    enforcement: enforce
+    rules:
+      - allow:
+          method: POST
+          path: /v1/chat/completions
+
+binaries:
+  - /usr/local/bin/node

@@ -52,6 +52,46 @@
         }
       ]
     },
+    "hetzner": {
+      "baseUrl": "https://inference.hetzner.com/v1",
+      "api": "openai-completions",
+      "apiKey": "${HETZNER_INFERENCE_TOKEN}",
+      "compat": {
+        "maxTokensField": "max_tokens",
+        "supportsStore": false
+      },
+      "models": [
+        {
+          "id": "zai-org/GLM-5.3",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": null,
+            "low": "low",
+            "medium": null,
+            "high": "high",
+            "max": "max"
+          },
+          "contextWindow": 1048576,
+          "maxTokens": 32000
+        },
+        {
+          "id": "zai-org/GLM-5.3-Flash",
+          "reasoning": true,
+          "input": ["text", "image"],
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": null,
+            "low": "low",
+            "medium": null,
+            "high": "high",
+            "max": "max"
+          },
+          "contextWindow": 1048576,
+          "maxTokens": 32000
+        }
+      ]
+    },
     "llama-server": {
       "baseUrl": "http://host.openshell.internal:8080/v1",
       "api": "openai-completions",
