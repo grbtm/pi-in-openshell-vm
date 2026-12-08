@@ -27,7 +27,7 @@ RUN npm config set --global audit false \
 # Declared after the apt layer, so bumping it doesn't rebuild that layer.
 # Check https://www.npmjs.com/package/@earendil-works/pi-coding-agent before bumping.
 # This pins Pi, not its dependencies (docs/adr/0000-openshell-microvm.md).
-ARG PI_VERSION=1.7.0
+ARG PI_VERSION=1.8.0
 RUN npm install -g --ignore-scripts "@earendil-works/pi-coding-agent@${PI_VERSION}" \
     && npm cache clean --force
 
