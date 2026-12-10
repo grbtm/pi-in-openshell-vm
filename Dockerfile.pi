@@ -2,8 +2,8 @@
 # into the VM's disk; no container runs. It ignores ENV, USER and WORKDIR:
 # `pi-sandbox run` sets Pi's env vars when it creates the sandbox.
 
-# node:24-trixie-slim, pinned by digest. Pi needs Node >= 22.19.
-FROM node:24-trixie-slim@sha256:4d00acb4bcc42c454c4eb801526f7ad7f772ea3bd4fd168c5cc2e384abcbb9d4
+# Pi needs Node >= 22.19.
+FROM node:26-trixie-slim@sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818
 
 # fd and ripgrep are preinstalled because PI_OFFLINE=1 (set by pi-sandbox) turns
 # off Pi's own download of them.
