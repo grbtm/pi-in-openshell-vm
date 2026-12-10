@@ -65,7 +65,7 @@ What this does **not** protect against, in short ([the full list](docs/security.
 ### 1. Install OpenShell
 
 ```sh
-curl -LsSf https://raw.githubusercontent.com/ai-openshell/OpenShell/v0.1.11/install.sh | OPENSHELL_VERSION=v0.1.11 sh
+curl -LsSf https://raw.githubusercontent.com/ai-openshell/OpenShell/v0.1.12/install.sh | OPENSHELL_VERSION=v0.1.12 sh
 brew install e2fsprogs
 ```
 
