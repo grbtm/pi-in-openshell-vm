@@ -1,5 +1,8 @@
 # pi-in-openshell-vm
 
+> [!WARNING]
+> **Stay on OpenShell v0.1.12.** Later OpenShell releases ship without the microVM driver that this setup needs, until the driver's new repositories publish one. Don't upgrade OpenShell before then: [The microVM driver's move](docs/openshell-driver-move.md).
+
 Run the [Pi](https://pi.dev) coding agent in a sandbox on a Mac (Apple silicon). [OpenShell](https://github.com/ai-openshell/OpenShell) runs the sandbox as a microVM, limits its network access to an allowlist, and keeps API keys outside it.
 
 This repo adds the `pi-sandbox` script. In a Git repo that has its `origin` on GitHub, `pi-sandbox run` clones the repo from GitHub into a new sandbox and opens a shell there, where Pi is started. Pi pushes its work to GitHub as branches, for review and merging as pull requests. The LLM that Pi works with comes from a model provider: a hosted API, or a server running locally on the Mac ([Providers](docs/providers.md)). The [Orca](https://github.com/stablyai/orca) desktop app can connect to a sandbox over SSH and run Pi there ([Using Orca](docs/orca.md)).
