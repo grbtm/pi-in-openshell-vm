@@ -22,8 +22,9 @@ filesystem_policy:
     # `openshell sandbox stop`/`start`.
     - /var/lib/pi-agent
 landlock:
-  # Not in the default (best_effort): refuse to start if the filesystem policy
-  # can't be applied in full.
+  # Not in the default (best_effort): refuse to start if Landlock can't apply
+  # the rules above, instead of running without them. Either way, paths that
+  # don't exist in the VM are skipped, which only takes access away.
   compatibility: hard_requirement
 # Not in the default: read-only access (GET, HEAD, OPTIONS) to the hosts below
 # (docs/adr/0003-network-access.md). Add a host only if nobody else can publish

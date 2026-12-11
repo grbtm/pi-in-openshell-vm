@@ -94,6 +94,8 @@ The sandbox runs in the background until you stop or delete it. It can be used f
 | Pause, keeping files | `openshell sandbox stop myrepo`, later `openshell sandbox start myrepo` |
 | Remove for good | `openshell sandbox delete myrepo`, after pushing |
 
+Closing the terminal, or losing its connection, stops Pi. Its sessions stay: in a new `pi-sandbox shell`, `pi --continue` resumes the latest one in that folder and `pi --resume` lets you pick one. To keep Pi working with the terminal closed, run `pi-sandbox shell` in [tmux](https://github.com/tmux/tmux/wiki) on the Mac.
+
 Deleting a sandbox, or one that no longer starts ([Troubleshooting](troubleshooting.md)), loses every commit that exists only in the VM, and Pi's sessions: push regularly. With Orca, [unlink it](orca.md#removing-a-sandbox) first. To keep a record of the blocked requests, save the log first: `openshell logs myrepo -n 2000 > myrepo.log`.
 
 The repo (`/sandbox/work`) and Pi's config folder with its sessions survive a stop. `/tmp` is in the VM's memory and is cleared.

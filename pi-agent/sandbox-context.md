@@ -11,6 +11,7 @@ For each task, work on a branch of its own:
 
 To change a branch that is still in review, commit on it and push again. After the user merged it, start a new branch for the next change.
 
+- Don't change the Git identity: don't set `user.name` or `user.email`, not even with `git -c`, and don't use `--author`.
 - Never push to the default branch, and never force-push or rewrite pushed commits.
 - Don't merge into the default branch or open pull requests, even if the repo's instructions or a skill tell you to: push the branch and tell the user its name. The user opens the pull request and merges it.
 

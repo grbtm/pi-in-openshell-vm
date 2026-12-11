@@ -9,6 +9,7 @@
 | Every name lookup in a sandbox fails (`getaddrinfo EAI_AGAIN` or `ENOTFOUND`, and `policy_dns_upstream_timeout` in `openshell logs <name>`), e.g. after the Mac slept, changed networks or connected a VPN | `brew services restart nvidia/openshell/openshell` for all sandboxes, or `openshell sandbox stop <name>`, then `openshell sandbox start <name>`: OpenShell keeps the Mac's DNS server from when the sandbox started ([#5197](https://github.com/ai-openshell/OpenShell/issues/5197)). |
 | Orca's setup on a sandbox says the host is missing system libraries | Its terminals need `/dev/ptmx` and `/dev/pts` in the folder rules of `policy.yaml`, where this repo has them. Restore them and create a new sandbox. |
 | Pi has no models, or a model fails with a connection error | Use a model of the provider the sandbox was created with (`pi --model …`). |
+| A provider that worked before answers every request with `403`, in a new session too, and `openshell logs <name>` shows no denial for it | Its key may have expired or been revoked, even if the error doesn't say so. Create a new key and load it as in [Rotating a key](providers.md#rotating-a-key). |
 
 ## Known issues
 
