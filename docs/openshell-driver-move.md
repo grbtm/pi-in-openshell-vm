@@ -6,7 +6,7 @@ OpenShell is moving its local compute drivers (Docker, Podman and the microVM dr
 
 - **v0.1.12 is the last core release with the microVM driver** and with the `.deb` and `.rpm` packages. Its assets stay available, so the installer in [step 1](../README.md#1-install-openshell), with v0.1.12 in both places, keeps working.
 - **Don't upgrade OpenShell past v0.1.12.** After a later core release, the macOS Homebrew formula has no driver and the gateway exits at startup, and Linux package installs fail ([#6463](https://github.com/ai-openshell/openshell/pull/6463), "Known breakage").
-- **v0.1.12 stops getting fixes** once newer releases come out, so this is a hold, not a place to stay.
+- **v0.1.12 stops getting fixes** once v0.1.13 is out: OpenShell supports only the newest patch of each release line ([SECURITY.md](https://github.com/ai-openshell/OpenShell/blob/main/SECURITY.md#supported-versions)). Until the hold ends, watch its [security advisories](https://github.com/ai-openshell/OpenShell/security/advisories) and stop using the setup if one affects the gateway, the supervisor or the microVM driver.
 
 ## Where the driver goes
 
