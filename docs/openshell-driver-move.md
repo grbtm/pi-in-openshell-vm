@@ -11,13 +11,13 @@ OpenShell is moving its local compute drivers (Docker, Podman and the microVM dr
 
 ## Where the driver goes
 
-- The driver code now lives in [ai-openshell/desktop](https://github.com/ai-openshell/desktop), with its own maintainers and CI.
-- Installable packages are to come from [ai-openshell/packages](https://github.com/ai-openshell/packages), as one bundle of a core release and a matching `desktop` release ([#6042](https://github.com/ai-openshell/openshell/issues/6042)).
-- Neither repository has published a release yet.
+- The driver code now lives in [ai-openshell/desktop](https://github.com/ai-openshell/desktop), with its own maintainers and CI. Its own macOS build has the Docker and Podman drivers only ([desktop#16](https://github.com/ai-openshell/desktop/pull/16)).
+- Installable packages are to come from [ai-openshell/packages](https://github.com/ai-openshell/packages), as one bundle of a core release and a matching `desktop` release ([#6042](https://github.com/ai-openshell/openshell/issues/6042)). For macOS, `packages` is to build a Homebrew install that includes the microVM driver ([packages#35](https://github.com/ai-openshell/packages/issues/35)). That work isn't merged yet.
+- Neither repository has published a release yet. `packages` has published only Linux pre-releases.
 
 ## When the hold ends
 
-When `desktop` or `packages` publishes a release with the microVM driver for macOS. Then this repo is upgraded with a test round on the Mac, as in [Upgrading](troubleshooting.md#upgrading), and this page and the README's warning go.
+When `packages` publishes a release with the macOS install from [packages#35](https://github.com/ai-openshell/packages/issues/35), or `desktop` publishes a release with the microVM driver for macOS. Then this repo is upgraded with a test round on the Mac, as in [Upgrading](troubleshooting.md#upgrading), and this page and the README's warning go.
 
 To check: the [releases of `desktop`](https://github.com/ai-openshell/desktop/releases) and [of `packages`](https://github.com/ai-openshell/packages/releases), and the plan in [#5200](https://github.com/ai-openshell/openshell/issues/5200).
 
@@ -26,5 +26,5 @@ To check: the [releases of `desktop`](https://github.com/ai-openshell/desktop/re
 - [#5200](https://github.com/ai-openshell/openshell/issues/5200): the five-step plan for the move.
 - [#6463](https://github.com/ai-openshell/openshell/pull/6463): removes the drivers and packages from core, with a list of what breaks until the new repositories publish.
 - [v0.1.13 release notes](https://github.com/ai-openshell/openshell/releases/tag/v0.1.13): the first core release without the drivers and packages.
-- [RFC 0019, #4426](https://github.com/ai-openshell/openshell/pull/4426): the proposal to split OpenShell into a smaller core and separate repositories. It is still open.
+- [RFC 0019, #4426](https://github.com/ai-openshell/openshell/pull/4426): the split of OpenShell into a smaller core and separate repositories, merged as an RFC.
 - [v0.1.12 release notes](https://github.com/ai-openshell/openshell/releases/tag/v0.1.12): the driver code is frozen in core "while they move to `ai-openshell/desktop`".
